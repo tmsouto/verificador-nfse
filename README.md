@@ -9,4 +9,4 @@ As notas são lidas no navegador de quem usa; nada é enviado, exceto o CNPJ par
 ## Como atualizar
 - `src/template.html`: código da página (marcadores `__DATA__`, `__PDFJS__`, `__PDFW__`, `__XLSX__`).
 - `src/gerar-dados-planilha.py planilha.xlsx src/nbs.json`: regenera os dados de NBS a partir da planilha.
-- `src/build.py index.html`: monta a página final, embutindo pdf.js 3.11.174 e SheetJS 0.18.5 (de `pdfjs-dist` e `xlsx` no npm) e os dados de NBS.
+- `npm i pdfjs-dist@3.11.174 xlsx@0.18.5` e depois `python3 src/build.py index.html node_modules`: monta a página final, embutindo pdf.js 3.11.174 e SheetJS 0.18.5 (de `pdfjs-dist` e `xlsx` no npm) e os dados de NBS.
