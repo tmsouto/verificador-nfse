@@ -41,7 +41,13 @@ thead{background:var(--marrom);color:#fff}
 th{text-align:left;font-weight:700;font-size:13px;padding:10px 12px;white-space:nowrap;border-bottom:3px solid var(--amarelo)}
 td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:hover{background:var(--soft)}
+tbody tr[data-id]{cursor:pointer}tbody tr.sel,tbody tr.sel:hover{background:rgba(255,204,50,.30);box-shadow:inset 5px 0 0 #FFCC32}:root[data-theme=dark] tbody tr.sel{background:rgba(255,204,50,.16)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) tbody tr.sel{background:rgba(255,204,50,.16)}}
 td .s{display:block;font-size:13px;color:var(--mut)}
+td .sv{display:block;font-size:14px}
+.of{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.of .mini{min-height:32px;padding:0 12px;font-size:13px}.of select{font:13px Arial,sans-serif;min-height:32px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px;max-width:100%}
+.tag.cat{background:light-dark(#fff3c4,#3a2f10);color:light-dark(#2E0D1E,#FFCC32);white-space:normal;margin-bottom:4px}
+@media(min-width:701px){#tab:not(.fix){min-width:1480px}#tab:not(.fix) td[data-l="Serviço"]{min-width:230px}#tab:not(.fix) td[data-l="Emissão"]{min-width:100px}}
+.del{float:right;margin:-4px -4px 4px 8px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:17px;line-height:1;cursor:pointer;padding:0}.del:hover,.del:focus-visible{background:#B2005B;border-color:#B2005B;color:#fff}
 .tag{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .tag.ok{background:var(--okbg)}.tag.bad{background:var(--badbg)}.tag.warn{background:var(--warnbg)}.tag.mut{background:var(--mutbg)}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
@@ -72,7 +78,7 @@ a{color:inherit}
 <p id="aviso" hidden></p>
 <label id="drop" tabindex="0"><b>Arraste as notas aqui ou clique para escolher</b><span>PDF, PNG, JPG ou XML. Pode soltar várias de uma vez, ou uma pasta inteira pelo botão abaixo.</span><input id="f" type="file" multiple accept=".pdf,.xml,image/*" hidden></label>
 <div class="bar"><button class="pri" id="pasta">Conferir uma pasta</button><input id="fd" type="file" webkitdirectory multiple hidden><button id="xlsx">Exportar Excel</button><button id="csv">Exportar CSV</button><button id="clear">Limpar</button><span class="note" id="msg"></span></div>
-<div class="scroll"><table class="stack" id="tab"><colgroup><col data-c="0"><col data-c="1"><col data-c="2"><col data-c="3"><col data-c="4"><col data-c="5"><col data-c="6"></colgroup><thead><tr><th data-c="0"><button class="sort" data-c="0">Nota<i></i></button><span class="rz" data-c="0" title="Arraste para mudar a largura"></span></th><th data-c="1"><button class="sort" data-c="1">Prestador<i></i></button><span class="rz" data-c="1" title="Arraste para mudar a largura"></span></th><th data-c="2"><button class="sort" data-c="2">Natureza fiscal<i></i></button><span class="rz" data-c="2" title="Arraste para mudar a largura"></span></th><th data-c="3"><button class="sort" data-c="3">PIS/COFINS e IBS/CBS<i></i></button><span class="rz" data-c="3" title="Arraste para mudar a largura"></span></th><th data-c="4"><button class="sort" data-c="4">Cód. tributação<i></i></button><span class="rz" data-c="4" title="Arraste para mudar a largura"></span></th><th data-c="5"><button class="sort" data-c="5">NBS<i></i></button><span class="rz" data-c="5" title="Arraste para mudar a largura"></span></th><th data-c="6"><button class="sort" data-c="6">Check NBS<i></i></button><span class="rz" data-c="6" title="Arraste para mudar a largura"></span></th></tr></thead><tbody id="tb"><tr><td colspan="7" class="empty full">Nenhuma nota ainda.</td></tr></tbody></table></div>
+<div class="scroll"><table class="stack" id="tab"><colgroup><col data-c="0"><col data-c="1"><col data-c="2"><col data-c="3"><col data-c="4"><col data-c="5"><col data-c="6"><col data-c="7"><col data-c="8"><col data-c="9"></colgroup><thead><tr><th data-c="0"><button class="sort" data-c="0">Nota<i></i></button><span class="rz" data-c="0" title="Arraste para mudar a largura"></span></th><th data-c="1"><button class="sort" data-c="1">Nº NF<i></i></button><span class="rz" data-c="1" title="Arraste para mudar a largura"></span></th><th data-c="2"><button class="sort" data-c="2">Emissão<i></i></button><span class="rz" data-c="2" title="Arraste para mudar a largura"></span></th><th data-c="3"><button class="sort" data-c="3">Serviço<i></i></button><span class="rz" data-c="3" title="Arraste para mudar a largura"></span></th><th data-c="4"><button class="sort" data-c="4">Prestador<i></i></button><span class="rz" data-c="4" title="Arraste para mudar a largura"></span></th><th data-c="5"><button class="sort" data-c="5">Natureza fiscal<i></i></button><span class="rz" data-c="5" title="Arraste para mudar a largura"></span></th><th data-c="6"><button class="sort" data-c="6">PIS/COFINS e IBS/CBS<i></i></button><span class="rz" data-c="6" title="Arraste para mudar a largura"></span></th><th data-c="7"><button class="sort" data-c="7">Cód. tributação<i></i></button><span class="rz" data-c="7" title="Arraste para mudar a largura"></span></th><th data-c="8"><button class="sort" data-c="8">NBS<i></i></button><span class="rz" data-c="8" title="Arraste para mudar a largura"></span></th><th data-c="9"><button class="sort" data-c="9">Check NBS<i></i></button><span class="rz" data-c="9" title="Arraste para mudar a largura"></span></th></tr></thead><tbody id="tb"><tr><td colspan="10" class="empty full">Nenhuma nota ainda.</td></tr></tbody></table></div>
 <p class="note foot">Simples/SIMEI: base pública de CNPJ da Receita Federal via BrasilAPI (reserva: CNPJ.ws), atualizada cerca de uma vez por mês. Para confirmação oficial do dia, use o <a href="https://www8.receita.fazenda.gov.br/SimplesNacional/" target="_blank" rel="noopener">portal do Simples Nacional</a> (menu "Consulta Optantes"). Check NBS: planilha "Reforma Tributária" (correlação LC 116 × NBS até 09/10/2025); NBS sem correlação na planilha aparece como "Sem correlação". A planilha é auxiliar e não substitui a análise da descrição do serviço.</p>
 </div>
 <script>/**
@@ -139,6 +145,79 @@ const DICA='Baixe o arquivo verificador-nfse.html para o computador e abra com d
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dig=s=>String(s||'').replace(/\D/g,'');
 const rows=[];let seq=0;
+const curto=(t,n=90)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).replace(/[\s,;.]+\S*$/,'')+'…':t};
+const frase=t=>{t=String(t||'').toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1)};
+// resumo curto do que foi prestado, tirado da descrição da nota (sem dados de pagamento)
+function resumo(d){if(!d)return '';let t=' '+String(d).replace(/\s+/g,' ')+' ';
+ // corta dados de pagamento e textos legais
+ const cut=t.search(/\b(dados\s+(para\s+)?(o\s+)?pagamento|dados\s+banc[aá]rios|banco\b|ag[eê]ncia|\bag\s*[:.]|\bc\/?c\s*[:.]|conta\s+(corrente|poupan)|\bpix\b|vencimento|chave\s+pix|cpf\s*:|cnpj\s*:|conforme\s+lei|com\s+base\s+na\s+lei|lei\s+n|voc[eê]\s+pagou|valor\s+aproximado|tributos|conforme\s+(pi|pedido|or[cç]amento|proposta|contrato)|\bpi\s*n?[ºo°]?\s*\d|pedido\s+de\s+inser)/i);
+ if(cut>0)t=t.slice(0,cut);const t0=t;
+ t=t.replace(/^\s*(?:[-–.:;,]\s*)*/,' ')
+  .replace(/^\s*(nf|nfs-?e|nota\s+fiscal)\s+(?=ref)/i,' ').replace(/\blojas?\s+\d+\b/gi,' ').replace(/\b(referente|ref\.?)(\s+(aos|ao|às|à|a))?\s+/gi,' ')
+  .replace(/\b(presta[cç][aã]o|pagamento|execu[cç][aã]o)\s+d[eoa]s?\s+servi[cç]os?\s*(d[eoa]s?|em|para|n[oa]s?)?\s*/gi,' ')
+  .replace(/^\s*servi[cç]os?\s+(d[eoa]s?|em|para)\s+/i,' ')
+  .replace(/\bparcela\s+\d+\s*\/\s*\d+/gi,' ')
+  .replace(/\b(dia\s+)?\d{1,2}\s+de\s+(janeiro|fevereiro|mar[cç]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(\s+(de\s+)?\d{4})?/gi,' ')
+  .replace(/\b\d{1,2}\/\d{1,2}(\/\d{2,4})?\b/g,' ')
+  .replace(/\b(das|de|as|às)?\s*\d{1,2}\s*:?\s*h(\s*\d{2})?\b/gi,' ')
+  .replace(/\(\s*(segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)[^)]*\)/gi,' ')
+  .replace(/\b(lojas?\s+)?avenida(\s+s\.?\/?a\.?)?\b/gi,' ').replace(/(^|\s)[uú]ltimos\s+dias(?=\s|$)/gi,' ')
+  .replace(/\s-\s[A-ZÀ-Ú][A-ZÀ-Ú ]+-[A-Z]{2}\b/g,' ').replace(/\b[A-ZÀ-Ú][A-Za-zÀ-ú]+(\s[A-ZÀ-Ú][A-Za-zÀ-ú]+)?\s?-\s?(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/g,' ')
+  .replace(/\b\d+\s*(horas?|hs?|dias?)(\s+de)?(?=\s|$)/gi,' ').replace(/^\s*\d{1,3}\s+(?=[A-Za-zÀ-ú])/,' ')
+  .replace(/\b\d{2,}\b/g,' ').replace(/\s*[-–]\s*(?=[-–]|$)/g,' ').replace(/[()]/g,' ').replace(/\s+/g,' ').replace(/^[\s.,;:-]+|[\s.,;:-]+$/g,'').trim();
+ // "EDIÇÃO: NATAL FILME" -> "Edição de filme Natal"
+ const MID=/^(filme|v[ií]deo|vt|spot|jingle|[aá]udio|locu[cç][aã]o|fotos?|fotografia|arte|artes|banner|post|posts|carro\s+de\s+som|panfletagem|outdoor|campanha|anúncio|an[uú]ncio|grava[cç][aã]o|edi[cç][aã]o|produ[cç][aã]o|vinheta|propaganda|publicidade|divulga[cç][aã]o|m[uú]sica|trilha|evento|material)$/i;
+ const m=t.match(/^([^:]{2,30}):\s*(.+)$/);
+ if(m){let ws=m[2].split(' ');const i=ws.findIndex(w=>MID.test(w));if(i>0)ws=[ws[i],...ws.slice(0,i),...ws.slice(i+1)];t=m[1].trim()+' de '+ws.join(' ')}
+ t=t.replace(/[:;]/g,' ').replace(/\s+/g,' ');
+ // tira palavras repetidas e limita o tamanho
+ const seen=new Set(),out=[];for(const w of t.split(' ')){if(/^[-–.,]+$/.test(w))continue;const k=w.toLowerCase();if(w.length>3&&seen.has(k))continue;seen.add(k);out.push(w)}
+ let ws=out.slice(0,8);while(ws.length&&/^(d[eoa]s?|em|e|para|com|n[oa]s?|a|o|à|ao)$/i.test(ws[ws.length-1]))ws.pop();
+ const L=t0.replace(/[^A-Za-zÀ-ú]/g,''),caps=L.replace(/[^A-ZÀ-Ú]/g,'').length>L.length*0.6;
+ const PROP=/^(natal|p[aá]scoa|carnaval|black|friday|m[aã]es|pais|crian[cç]as|namorados|ano|novo)$/i;
+ ws=ws.map((w,i)=>{if(caps){if(PROP.test(w)&&!(/^(ano|pais)$/i.test(w)&&i===0))return w[0].toUpperCase()+w.slice(1).toLowerCase();if(!/[AEIOUÁÉÍÓÚÂÊÔÃÕ]/i.test(w)&&w.length<=4)return w.toUpperCase();return w.toLowerCase()}return /^[A-ZÀ-Ú][a-zà-ú]/.test(w)&&i>0&&!PROP.test(w)&&/^(D[eoa]s?|E|Em|Para|Com)$/.test(w)?w.toLowerCase():w});
+ let r=ws.join(' ');if(!caps)r=r.replace(/\b([A-ZÀ-Ú])([a-zà-ú]{2,})(?![A-Za-zÀ-ú])/g,(x,a,b,o)=>o===0||PROP.test(x)?x:x.toLowerCase());
+ r=r.charAt(0).toUpperCase()+r.slice(1);return r.length>=3?r:''}
+// categorias de serviço mais comuns nas notas (lista do Tiago); combina até 3, na ordem em que aparecem
+const CATS=[['ALGODAO DOCE',/algodao\s*doce/],['PIPOCA',/pipoca/],['DJ',/\bdjs?\b|disc\s*jockey|discotecagem/],['LOCUCAO',/locuc|locutor/],
+ ['LOCUCAO VIDEO',/locuc\w*\s+(para|de|em|no|do)\s+(o\s+)?videos?/],
+ ['PROPAGANDA VOLANTE',/(propaganda|publicidade)\s+volante|\bvolante\b|carro\s+de\s+som|carro\s+som|moto\s*som|bike\s*som|bicicleta\s+de\s+som|som\s+automotivo|paredao/],
+ ['MIDIA RADIO',/\bradio\b|\bfm\b/],['MIDIA TV',/\btv\b|televis/],['MÍDIA DIGITAL',/midia\s+digital|google\s+ads|meta\s+ads|trafego\s+pago|impulsionamento/],['MIDIA IA',/midia\s+(em\s+|com\s+)?(ia|inteligencia\s+artificial)\b/],
+ ['DIGITAL',/\bdigital\b/],['IA',/\bia\b|inteligencia\s+artificial/],['PRODUÇÃO EM IA',/produc\w*\s+(em|com|por)\s+(ia|inteligencia\s+artificial)\b/],
+ ['SPOT',/\bspots?\b/],['ANIMAÇÃO',/animac|animador|recreac|recreador/],
+ ['APRESENTAÇÃO MUSICAL',/apresentac\w*\s+musica|\bshow\b|\bbanda\b|cantor|musico|voz\s+e\s+violao|ao\s+vivo/],['BALAO',/\bbalao\b/],['BALOES',/\bbaloes\b|arco\s+de\s+bal/],
+ ['BANNER',/banner/],['LONA',/\blonas?\b/],['IMPRESSÃO LONA',/impress\w*\s+(de\s+|em\s+)?lonas?/],['ADESIVAÇÃO',/adesiv/],['TROCA DE ADESIVOS E LONAS',/troca\s+de\s+adesivos?(\s+e\s+lonas?)?/],
+ ['CDL',/\bcdl\b|dirigentes\s+lojistas/],['CHURROS',/churro/],
+ ['FOTOGRAFIA',/fotografia|\bfotos?\b/],['FOTOGRAFO',/fotograf[oa]\b/],['FOTO E VIDEO',/fotos?\s*(e|\/|&)\s*videos?|fotografia\s+e\s+(filmagem|video)/],
+ ['VIDEO',/\bvideos?\b|filmagem/],['VIDEOMAKER',/video\s*maker/],['FILME',/\bfilmes?\b/],['ROTEIRO VIDEOS',/roteiro/],['TRATAMENTO DE IMAGENS',/tratamento\s+de\s+imag|retoque|retouch/],
+ ['EDICAO DE FILME',/edic\w*\W+(\w+\W+){0,3}filmes?\b/],['EDICAO DE VIDEO',/edic\w*\W+(\w+\W+){0,3}videos?\b/],['EDICAO DE AUDIO',/edic\w*\W+(\w+\W+){0,2}audio|mixagem|masteriza/],
+ ['AUDIO',/\baudios?\b/],['GRAVAÇÃO AUDIO',/grava\w*\s+(de\s+)?(audio|som|locuc|vinheta)|fonograma|vinheta/],['ESTUDIO',/estudio/],['LOCACAO ESTUDIO',/locac\w*\s+(de\s+|do\s+)?estudio/],
+ ['INFLUENCER',/influenc|tiktok|youtuber|\bpubli\b/],['REDES SOCIAIS',/redes?\s+socia|social\s+media|instagram|\breels?\b|stories/],
+ ['LOCACAO',/locac|aluguel/],['LOCACAO BRINQUEDOS',/brinquedo|pula\s*pula|cama\s+elastica|piscina\s+de\s+bolinha|tobog|inflave/],['LOCACAO CARRO',/(locac\w*|aluguel)\s+(de\s+|do\s+)?(carro|veiculo|van|automovel)/],
+ ['LOCACAO DE EQUIPAMENTO',/(locac\w*|aluguel)\s+(de\s+|do\s+|dos\s+)?equipamentos?/],['EQUIPAMENTO',/equipamento/],['TRANSPORTE LOCACAO',/transporte/],
+ ['MUSICA',/\bmusicas?\b|trilha\s+sonora|jingle/],['OUTDOOR',/outdoor|front\s*-?\s*light|busdoor/],['PAINEL LED',/painel\s+(de\s+)?led|telao|tela\s+de\s+led/],['PANFLETAGEM',/panflet|folheto|encarte|flyer/],
+ ['PERSONAGEM',/personage|papai\s+noel|mascote|cosplay|coelho\s+da\s+pascoa/],['PICOLE',/picole|sorvete/],['PINTURA FACIAL',/pintura\s+(facial|de\s+rosto)|face\s*paint/],
+ ['TENDA',/\btendas?\b|toldo/],['TRIO ELETRICO',/trio\s+eletrico/],
+ ['ALVARA',/alvara/],['AMOSTRA',/amostra/],['ATIVAÇÕES',/ativac/],['BELEZA',/beleza|maquiag|cabeleire|\bmake\b/],['BUFFET',/buffet/],['CASTING',/casting/],['CATERING',/catering/],
+ ['CENOGRAFIA',/cenograf|cenario/],['COFFEE',/coffee/],['CONTEUDO EXTRA',/conteudos?\s+extra/],['CONTRA REGRA',/contra\s*-?\s*regra/],['CREDITO CAJU',/\bcaju\b/],
+ ['DESPESA MENSAL',/despesas?\s+mensa|mensalidade/],['DIVERSOS',/diversos/],['FIGURINO',/figurin/],['GASTO PONTUAL',/gastos?\s+pontua/],['HONORÁRIOS',/honorario/],
+ ['MAQUINA DE PELUCIA',/pelucia/],['MODELO',/\bmodelos?\b(?!\s+\d)/],['PASSADEIRA',/passadeira/],['PATROCINIO',/patrocin/],['PATROCINIO CORRIDA',/patrocin\w*\W+(\w+\W+){0,5}corrida|corrida\W+(\w+\W+){0,5}patrocin/],
+ ['PDV',/\bpdvs?\b|ponto\s+de\s+venda/],['PESQUISA',/pesquisa/],['PESQUISA DE TENDENCIA',/pesquisas?\s+de\s+tendencia/],['PLANOGRAMA',/planograma/],['PLATAFORMA DE TENDÊNCIA',/plataforma\W+(\w+\W+){0,3}tendencia|wgsn/],
+ ['PRODUCAO CAMPANHA',/produc\w*\s+(de\s+|da\s+)?campanha/],['PRODUCAO DESPESA',/produc\w*\s+(de\s+)?despesa|despesas?\s+de\s+produc/],['PROMOTORA',/promotor/],
+ ['REUNIÃO DE RESULTADOS',/reuniao/],['ROLETA',/roleta/],['SERVIÇO TRADUÇÃO',/traduc|tradutor/],
+ ['PUBLICIDADE',/publicidade|propaganda|divulgac|anuncio/]];
+function categoria(d){if(!d)return '';let t=String(d).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
+ const cut=t.search(/\b(dados\s+(para\s+)?(o\s+)?pagamento|dados\s+bancarios|banco\s+d|\bpix\b|vencimento|chave\s+pix|voce\s+pagou|valor\s+aproximado\s+dos\s+tributos|conforme\s+lei)/);if(cut>0)t=t.slice(0,cut);
+ t=t.replace(/(lojas?\s+)?avenida/g,' ');
+ let hits=[];for(const[n,re]of CATS){const m=t.match(re);if(m)hits.push({i:m.index,e:m.index+m[0].length,n})}
+ // um termo mais específico (ex.: "edição de filme") cobre o geral ("filme")
+ hits=hits.filter(h=>!hits.some(o=>o!==h&&o.i<=h.i&&o.e>=h.e&&(o.e-o.i)>(h.e-h.i)));
+ hits=hits.filter(h=>!hits.some(o=>o.n!==h.n&&o.n.split(' ').includes(h.n)));
+ if(hits.some(h=>['PROPAGANDA VOLANTE','MIDIA RADIO','MIDIA TV','MÍDIA DIGITAL','OUTDOOR','INFLUENCER','SPOT'].includes(h.n)))hits=hits.filter(h=>h.n!=='PUBLICIDADE');
+ if(hits.length>1)hits=hits.filter(h=>h.n!=='PUBLICIDADE'&&h.n!=='DIVERSOS');
+ hits.sort((a,b)=>a.i-b.i);const out=[];for(const h of hits)if(!out.includes(h.n))out.push(h.n);return out.slice(0,3).join(' | ')}
+const catOuV=f=>categoria(f.desc)||(!f.doc||f.doc==='NFS-e'?'A VERIFICAR':'');
+const dataISO=d=>{const m=String(d||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+m[2]+m[1]:''};
 // índice reverso: item LC116 -> NBS
 const byItem={};for(const[n,[,cs]]of Object.entries(DB.nbs))for(const[c]of cs)(byItem[c]??=[]).push(n);
 const fmtNBS=d=>d&&d.length===9?`${d[0]}.${d.slice(1,5)}.${d.slice(5,7)}.${d.slice(7)}`:d;
@@ -240,7 +319,10 @@ function parseText(t){
  if(!n){const g=T.match(/\b\d\.\d{4}[.,]\d{2}[.,]\d{2}\b/);n=g?g[0]:''}
  f.nbs=dig(n);if(!f.nbs&&nl>=0)f.semNbs=1;
  f.cct=near(T,/(cClassTrib|classifica[cç][aã]o\s+tribut[aá]ria)/,/\b\d{6}\b/,200);
- if(!f.num){const v=near(T,/n[uú]mero\s+da\s+(nfs-?e|nota)|nota\s+fiscal\s+fatura\s+n[oº°.]*|n[ºo°]\s*nfs-?e/,/\b\d{1,15}\b/,90);if(v)f.num=String(+v)}
+ if(!f.num){const v=near(T,/n[uú]mero\s+da\s+(nfs-?e|nota)|nota\s+fiscal\s+fatura\s+n[oº°.]*|n[ºo°]\s*nfs-?e|nota\s+n[ºo°]\.?/,/\b\d{1,15}\b/,90);if(v)f.num=String(+v)}
+ {const L=/data\s+(e\s+hora\s+)?(d[ae]\s+)?emiss[aã]o|emitid[ao]\s+em|data\s+de\s+gera[cç][aã]o|data\s+do\s+documento/;const D=/\b([0-3]\d)\/([01]\d)\/(20\d\d)\b/;
+  const v=near(T,L,new RegExp(D.source+'(?=\\s+\\d{2}:\\d{2})'),250)||near(T,L,D,250)||(T.match(new RegExp(D.source+'(?=\\s+\\d{2}:\\d{2})'))||[])[0]||(T.match(D)||[])[0]||'';f.emi=v}
+ {const m=T.match(/(descri[cç][aã]o\s+d[oe]s?\s+servi[cç]os?(?!\s+prestad)|discrimina[cç][aã]o\s+d[oe]s?\s+servi[cç]os?)\s*:?[ \t]*([^\n]*)\n+\s*([^\n]*(?:\n[^\n]*){0,3})/i);if(m){let a=(m[2].trim().length>8?m[2]+'\n':'')+m[3];const k=a.search(/tributa[cç][aã]o\s+(municipal|federal|nacional|ibs)|valor\s+total|tributos\s+federais|informa[cç][oõ]es\s+complementares|\bINSS\b|c[oó]digo\s+d[aeo]\s+(atividade|servi|tributa)|reten[cç][oõ]es|base\s+de\s+c[aá]lculo|outras\s+informa|local\s+da\s+presta|opera[cç][aã]o\s+tribut|munic[ií]pio\s+da\s+presta/i);if(k>=0)a=a.slice(0,k);const d=a.replace(/\s+/g,' ').trim();if(/[A-Za-zÀ-ú]{3}/.test(d))f.desc=d.slice(0,300)}}
  f.valor=(near(T,/valor\s+(total\s+d[aoe]s?\s+(nota|nfs-?e|servi[cç]os?|documento|nff)|do\s+documento|l[ií]quido)[^\n0-9]{0,40}/,/\d{1,3}(\.\d{3})*,\d{2}/,90)||'');
  const sn=near(T,/simples\s+nacional[^\n]{0,40}/,/(n[aã]o\s+optant[eo]|optant[eo][^\n]{0,70}|sim\b|n[aã]o\b)/i,120);
  f.snNota=sn?(/n[aã]o/i.test(sn)?'Não optante':/MEI|micro\s*emp?r[eo]+endedor/i.test(sn)?'MEI':'Optante Simples'):'';
@@ -252,6 +334,7 @@ function parseXML(s){const d=new DOMParser().parseFromString(s,'text/xml');const
  const nm=em&&(em.getElementsByTagNameNS('*','xNome')[0]||em.getElementsByTagNameNS('*','RazaoSocial')[0]);f.nome=nm?nm.textContent.trim():'';
  const ct=q('cTribNac');if(ct){const v=dig(ct.textContent);f.trib=v.replace(/(\d{2})(\d{2})(\d{2})/,'$1.$2.$3');f.tipo='Nacional'}else{const it=q('ItemListaServico','CodigoServico','CodigoTributacaoMunicipio');f.trib=it?it.textContent.trim():'';f.tipo='Municipal'}
  f.nbs=dig((q('cNBS','CodigoNbs','Nbs')||{}).textContent);
+ {const e=q('dhEmi','DataEmissao','dhProc');if(e)f.emi=br(e.textContent.trim());const ds=q('xDescServ','Discriminacao');if(ds)f.desc=ds.textContent.replace(/\s+/g,' ').trim().slice(0,300)}
  {const g=(...n)=>{const e=q(...n);return e?e.textContent.trim():null};const tb={pis:g('vPis','vPIS'),cofins:g('vCofins','vCOFINS'),cst:g('cClassTrib','CST'),ibs:g('vIBSTot','vIBS'),cbs:g('vCBS')};if(Object.values(tb).some(v=>v!==null))f.tb=tb}
  const op=q('opSimpNac','OptanteSimplesNacional');const o=op?op.textContent.trim():'';
  f.snNota=op&&op.localName==='opSimpNac'?({1:'Não optante',2:'MEI',3:'Optante Simples'}[o]||''):(o==='1'?'Optante Simples':o==='2'?'Não optante':'');
@@ -273,7 +356,7 @@ const br=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
 const DOCS={NFCom:['NF de comunicação','Nota de serviço de comunicação (NFCom, modelo 62/21/22), tributada pelo ICMS. Não tem código de tributação da LC 116 nem NBS para conferir.'],Boleto:['Boleto','Isto é um boleto de cobrança, não uma nota fiscal. Peça a nota fiscal ao fornecedor.'],'NF-e':['NF-e de produto','Nota fiscal de mercadoria (DANFE). Não tem NBS para conferir.']};
 function check(f,api){if(f.doc&&f.doc!=='NFS-e'){f.item='';const d=DOCS[f.doc];return{k:'warn',t:'Não se aplica',d:d[1]}}
  const item=itemOf(f.trib);f.item=item;
- const mei=api&&!api.erro?!!api.mei:f.snNota==='MEI';
+ const mei=api&&!api.erro?natureza(api,f).t.startsWith('SIMEI'):f.snNota==='MEI';
  const pf=(f.cnpj||'').length===11;if(!f.nbs&&(mei||pf))return{k:'mut',t:'NBS não informada',d:(pf?'Prestador pessoa física':'Prestador MEI')+': a NBS não é obrigatória.'+(item&&byItem[item]?' Se quiser informar, as NBS aceitas para '+item+' são: '+byItem[item].slice(0,6).map(fmtNBS).join(', ')+(byItem[item].length>6?'…':''):'')};
  if(!f.nbs)return{k:f.semNbs?'bad':'warn',t:f.semNbs?'Nota sem NBS':/Prefeitura/.test(f.tipo||'')?'NBS não informada':'NBS não lida',d:item&&byItem[item]?'NBS aceitas para '+item+': '+byItem[item].slice(0,6).map(fmtNBS).join(', ')+(byItem[item].length>6?'…':''):''};
  const e=DB.nbs[f.nbs];if(!e)return{k:'bad',t:'NBS inexistente',d:'O código '+fmtNBS(f.nbs)+' não está na tabela NBS.'};
@@ -286,9 +369,22 @@ function check(f,api){if(f.doc&&f.doc!=='NFS-e'){f.item='';const d=DOCS[f.doc];r
   return{k:dz?'warn':'ok',t:dz?'Confere (item deduzido)':'Confere',d:e[0]+(hit[1]?' · cClassTrib '+hit[1]:'')+(hit[2]!=null?' · redução '+Math.round(hit[2]*100)+'%':'')+'.'+cc+dz}}
  const sug=(byItem[item]||[]).slice(0,8);
  return{k:'bad',t:'Não confere',d:'NBS '+fmtNBS(f.nbs)+' ('+e[0]+') corresponde ao(s) item(ns) '+cs.join(', ')+'. A nota usa o item '+item+(DB.lc[item]?' ('+DB.lc[item].slice(0,90)+')':'')+'.'+(sug.length?' NBS possíveis para '+item+': '+sug.map(fmtNBS).join(', ')+((byItem[item]||[]).length>8?'…':''):' A planilha não traz NBS para esse item.')}}
-function natureza(r,f){if(f.cnpj.length===11)return{k:'mut',t:'Pessoa física',d:'Prestador com CPF: não é Simples nem MEI'};
+// resultado do portal oficial do Simples, marcado pelo usuário (fica salvo neste navegador por CNPJ)
+const PORTAL='https://consopt.www8.receita.fazenda.gov.br/consultaoptantes';
+const OFN={simples:'Simples Nacional',mei:'SIMEI (MEI)',nao:'Nenhum (fora do Simples)'};
+const ofGet=c=>{try{return JSON.parse(localStorage.getItem('nfse:of:'+c))}catch(e){return null}};
+const ofSet=(c,v)=>{try{if(v)localStorage.setItem('nfse:of:'+c,JSON.stringify({v,t:Date.now()}));else localStorage.removeItem('nfse:of:'+c)}catch(e){}};
+function natureza(r,f){if(f.cnpj&&f.cnpj.length===14){const o=ofGet(f.cnpj);if(o&&OFN[o.v])return{k:'ok',t:OFN[o.v],d:'Conferido no portal do Simples em '+new Date(o.t).toLocaleDateString('pt-BR'),of:1}}
+ const n=natApi(r,f);if(!f.snNota||!r||r.erro||n.t==='Pessoa física')return n;
+ // não confiar só na nota: se a nota e a consulta pública divergem, pede conferência no portal oficial
+ const nota=f.snNota==='MEI'?'SIMEI (MEI)':f.snNota==='Não optante'?'Nenhum (fora do Simples)':'Simples Nacional';
+ if(nota===n.t)return n;
+ return{k:'bad',t:'Conferir no portal',d:'A consulta pública ('+(r.fonte||'Receita')+') diz '+n.t+(n.d?' ('+n.d.replace(/^Desde/,'desde')+')':'')+', mas a nota diz '+f.snNota+'. Confira no portal do Simples e marque o resultado abaixo.',div:1}}
+function natApi(r,f){if(f.cnpj.length===11)return{k:'mut',t:'Pessoa física',d:'Prestador com CPF: não é Simples nem MEI'};
  if(!r)return{k:'mut',t:'Consultando…',d:''};if(r.erro)return{k:'warn',t:'Não consultado',d:r.erro};
- if(r.mei)return{k:'ok',t:'SIMEI (MEI)',d:'Desde '+br(r.dM)};
+ const passou=d=>d&&new Date(String(d).slice(0,10))<=new Date();
+ if(r.mei&&!passou(r.xM))return{k:'ok',t:'SIMEI (MEI)',d:'Desde '+br(r.dM)};
+ if(r.simples&&passou(r.xS))return{k:'mut',t:'Nenhum (fora do Simples)',d:'Excluído do Simples em '+br(r.xS)};
  if(r.simples)return{k:'ok',t:'Simples Nacional',d:'Desde '+br(r.dS)};
  if(r.simples===false&&r.mei===false)return{k:'mut',t:'Nenhum (fora do Simples)',d:r.xS?'Excluído do Simples em '+br(r.xS)+(r.xM?' e do MEI em '+br(r.xM):''):r.xM?'Excluído do MEI em '+br(r.xM):r.dS?'':'Nunca optou pelo Simples'};
  return{k:'warn',t:'Sem informação',d:'A base não informou o regime'}}
@@ -298,6 +394,7 @@ function estado(v){if(v===null||v===undefined)return['nc','não consta neste mod
 function tribAval(api,f){if(!f||(f.doc&&f.doc!=='NFS-e'))return null;const n=natureza(api,f);
  if(/^(SIMEI|Simples)/.test(n.t))return{k:'mut',t:'Não se aplica',linhas:[['','Prestador do Simples']],pis:'',cofins:'',ibscbs:''};
  if(n.t==='Pessoa física')return{k:'mut',t:'Não se aplica',linhas:[['','Prestador pessoa física']],pis:'',cofins:'',ibscbs:''};
+ if(n.t==='Conferir no portal')return{k:'mut',t:'Aguardando conferência',linhas:[['','Confira o regime no portal do Simples']],pis:'',cofins:'',ibscbs:''};
  if(n.t==='Consultando…')return{k:'mut',t:'Aguardando consulta',linhas:[],pis:'',cofins:'',ibscbs:''};
  const tb=f.tb;if(!tb)return{k:'warn',t:'Não lido',linhas:[['','Não consegui ler os campos de tributos desta nota.']],pis:'',cofins:'',ibscbs:''};
  const P=estado(tb.pis),C=estado(tb.cofins),I=estado(tb.ibs),B=estado(tb.cbs),S=tb.cst==null?['nc','']:/\d/.test(tb.cst)?['ok',String(tb.cst).trim()]:['vz',''];
@@ -309,13 +406,16 @@ function tribAval(api,f){if(!f||(f.doc&&f.doc!=='NFS-e'))return null;const n=nat
  if(!/^Nenhum/.test(n.t))linhas.push(['warn','Regime não confirmado pela consulta']);
  return{k:falta?'bad':nc?'warn':'ok',t:falta?'Campos sem preenchimento':nc?'Conferir na nota':'Preenchidos',linhas,pis:P[1],cofins:C[1],ibscbs:ibsTxt}}
 // ---------- tela ----------
-function render(){const tb=$('#tb');if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty full">Nenhuma nota ainda.</td></tr>';return}
- tb.innerHTML=sorted().map(r=>{if(r.st)return`<tr><td data-l="Nota"><b>${esc(r.arq)}</b></td><td colspan="6" class="${r.erro?'bad':'mut'}">${esc(r.st)}</td></tr>`;
+function render(){const tb=$('#tb');if(!rows.length){tb.innerHTML='<tr><td colspan="10" class="empty full">Nenhuma nota ainda.</td></tr>';return}
+ tb.innerHTML=sorted().map(r=>{if(r.st)return`<tr data-id="${r.id}"${r.sel?' class="sel"':''}><td data-l="Nota"><button class="del" data-del="${r.id}" title="Apagar esta linha" aria-label="Apagar esta linha">×</button><b>${esc(r.arq)}</b></td><td colspan="9" class="${r.erro?'bad':'mut'}">${esc(r.st)}</td></tr>`;
   const f=r.f,n=natureza(r.api,f),c=check(f,r.api),lj=lojaDe(f.tom);
-  const div=f.snNota&&r.api&&!r.api.erro&&((f.snNota==='Não optante')!==(n.t.startsWith('Nenhum'))||(f.snNota==='MEI')!==(n.t.startsWith('SIMEI')))?`<span class="s warn">Na nota: ${esc(f.snNota)} (diverge da consulta)</span>`:f.snNota?`<span class="s">Na nota: ${esc(f.snNota)}</span>`:'';
-  return`<tr><td data-l="Nota"><b>${esc(r.arq)}</b>${f.doc&&f.doc!=='NFS-e'?`<span class="tag warn">${esc(DOCS[f.doc][0])}</span>`:''}<span class="s">${esc([f.doc==='NFS-e'?(f.tipo||'NFS-e'):'',r.ocr?'lida por OCR':'',f.valor?'R$ '+f.valor:''].filter(Boolean).join(' · '))}</span>${lj?`<span class="s ${lj.n!=null?'':'warn'}"><b>${esc(lj.t)}</b> · ${esc(fmtCNPJ(f.tom))}</span>`:'<span class="s">Tomador não identificado</span>'}</td>
+  const div=n.div?'':f.snNota?`<span class="s">Na nota: ${esc(f.snNota)}</span>`:'';
+  return`<tr data-id="${r.id}"${r.sel?' class="sel"':''}><td data-l="Nota"><button class="del" data-del="${r.id}" title="Apagar esta linha" aria-label="Apagar esta linha">×</button><b>${esc(r.arq)}</b>${f.doc&&f.doc!=='NFS-e'?`<span class="tag warn">${esc(DOCS[f.doc][0])}</span>`:''}<span class="s">${esc([f.doc==='NFS-e'?(f.tipo||'NFS-e'):'',r.ocr?'lida por OCR':'',f.valor?'R$ '+f.valor:''].filter(Boolean).join(' · '))}</span>${lj?`<span class="s ${lj.n!=null?'':'warn'}"><b>${esc(lj.t)}</b> · ${esc(fmtCNPJ(f.tom))}</span>`:'<span class="s">Tomador não identificado</span>'}</td>
+  <td data-l="Nº NF" class="num">${esc(f.num||'—')}</td>
+  <td data-l="Emissão" class="num">${esc(f.emi||'—')}</td>
+  <td data-l="Serviço">${(()=>{const it=itemOf(f.trib||''),d=DB.lc[it];const ca=catOuV(f),rs=resumo(f.desc);return (ca?`<span class="tag ${ca==='A VERIFICAR'?'warn':'cat'}">${esc(ca)}</span>`:'')+(rs?`<span class="${ca?'s':'sv'}" title="${esc(f.desc)}">${esc(rs)}</span>`:'')+(d&&!ca?`<span class="${rs?'s':'sv'}" title="${esc(frase(d))}">${esc(curto(frase(d),rs?60:70))}</span>`:'')||'<span class="s">—</span>'})()}</td>
   <td data-l="Prestador">${f.doc==='Boleto'?'<span class="s">Beneficiário</span>':''}${esc(r.api?.nome||f.nome||'')}<span class="s num">${esc(fmtCNPJ(f.cnpj)||'CNPJ não lido')}</span>${r.api?.sit?`<span class="s">${esc(r.api.sit)}</span>`:''}</td>
-  <td data-l="Natureza"><span class="tag ${n.k}">${esc(n.t)}</span><span class="s">${esc(n.d)}</span>${div}${r.api?.fonte?`<span class="s">Fonte: ${esc(r.api.fonte)}</span>`:''}</td>
+  <td data-l="Natureza"><span class="tag ${n.k}">${esc(n.t)}</span><span class="s">${esc(n.d)}</span>${div}${r.api?.fonte&&!n.of?`<span class="s">Fonte: ${esc(r.api.fonte)}</span>`:''}${f.cnpj&&f.cnpj.length===14?(()=>{const o=ofGet(f.cnpj);return`<div class="of"><button class="mini${n.div?' pri':''}" data-portal="${f.cnpj}" title="Copia o CNPJ (só números) e abre a consulta oficial do Simples Nacional">Conferir no portal</button><button class="mini" data-copia="${f.cnpj}" title="Copia ${f.cnpj}, só números">Copiar CNPJ</button><select data-of="${f.cnpj}" aria-label="Resultado do portal do Simples"><option value="">Resultado do portal…</option>${Object.entries(OFN).map(([k,v])=>`<option value="${k}"${o&&o.v===k?' selected':''}>${{simples:'Simples Nacional',mei:'SIMEI (MEI)',nao:'Não optante'}[k]}</option>`).join('')}</select></div>`})():''}</td>
   <td data-l="PIS/COFINS IBS/CBS">${(()=>{const x=tribAval(r.api,f);return x?`<span class="tag ${x.k}">${esc(x.t)}</span>${x.linhas.map(l=>`<span class="s ${l[0]}">${esc(l[1])}</span>`).join('')}`:'<span class="s">—</span>'})()}</td>
   <td data-l="Cód. trib." class="num">${esc(f.trib||'—')}${f.codMun?`<span class="s">Cód. municipal ${esc(f.codMun)}</span>`:''}${f.item&&f.item!==f.trib?`<span class="s">Item LC 116: ${esc(f.item)}</span>`:''}</td>
   <td data-l="NBS" class="num">${esc(fmtNBS(f.nbs)||'—')}</td>
@@ -350,9 +450,13 @@ dz.addEventListener('drop',async e=>{const its=[...(e.dataTransfer.items||[])].m
 $('#tb').addEventListener('click',e=>{const b=e.target.closest('[data-re]');if(!b)return;const r=rows.find(x=>x.id==b.dataset.re);
  document.querySelectorAll(`input[data-id="${r.id}"]`).forEach(i=>{r.f[i.dataset.k]=i.dataset.k==='trib'?i.value.trim():dig(i.value)});
  r.f.tipo=(r.f.tipo||'').replace(/ \(corrigido\)$/,'')+' (corrigido)';r.f.deduz=0;r.f.corrOCR=0;r.f.semNbs=r.f.nbs?0:r.f.semNbs;lookup(r)});
+$('#tb').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=rows.findIndex(x=>x.id==b.dataset.del);if(i>=0){rows.splice(i,1);render()}});
+$('#tb').addEventListener('click',e=>{if(e.target.closest('button,a,input,select,textarea,details,label'))return;if(String(getSelection()).trim())return;const tr=e.target.closest('tr[data-id]');if(!tr)return;const r=rows.find(x=>x.id==tr.dataset.id);if(!r)return;r.sel=!r.sel;tr.classList.toggle('sel',r.sel)});
+$('#tb').addEventListener('click',async e=>{const cp=e.target.closest('[data-copia]');if(cp){const c=cp.dataset.copia;try{navigator.clipboard.writeText(c).catch(()=>{})}catch(x){}cp.textContent='Copiado ✓';setTimeout(()=>cp.textContent='Copiar CNPJ',1500);return}const b=e.target.closest('[data-portal]');if(!b)return;const c=b.dataset.portal;try{navigator.clipboard.writeText(c).catch(()=>{})}catch(x){}window.open(PORTAL,'_blank','noopener');$('#msg').textContent='CNPJ '+c+' copiado (só números). Cole no portal (Ctrl+V), resolva a verificação e depois marque o resultado na linha.'});
+$('#tb').addEventListener('change',e=>{const s=e.target.closest('[data-of]');if(!s)return;ofSet(s.dataset.of,s.value);render()});
 $('#clear').onclick=()=>{rows.length=0;render()};
-function tabela(){const L=[['Arquivo','Loja AVENIDA','CNPJ tomador','Tipo de documento','Valor (R$)','Prestador','CNPJ/CPF','Natureza fiscal','Detalhe natureza','Simples na nota','PIS/COFINS e IBS/CBS','PIS débito próprio','COFINS débito próprio','IBS/CBS','Cód. tributação','Item LC 116','NBS','Check NBS','Detalhe check','Fonte consulta']];
- for(const r of sorted())if(r.f){const n=natureza(r.api,r.f),c=check(r.f,r.api);L.push([r.arq,(lojaDe(r.f.tom)||{t:'Não identificado'}).t,fmtCNPJ(r.f.tom||''),!r.f.doc||r.f.doc==='NFS-e'?'NFS-e '+(r.f.tipo||''):DOCS[r.f.doc][0],r.f.valor||'',r.api?.nome||r.f.nome||'',fmtCNPJ(r.f.cnpj),n.t,n.d,r.f.snNota||'',...(()=>{const x=tribAval(r.api,r.f);return x?[x.t,x.pis,x.cofins,x.ibscbs]:['','','','']})(),r.f.trib||'',r.f.item||'',fmtNBS(r.f.nbs)||'',c.t,c.d,r.api?.fonte||''])}return L}
+function tabela(){const L=[['Arquivo','Nº NF','Data de emissão','Categoria do serviço','Resumo do serviço','Tipo de serviço (LC 116)','Descrição na nota','Loja AVENIDA','CNPJ tomador','Tipo de documento','Valor (R$)','Prestador','CNPJ/CPF','Natureza fiscal','Detalhe natureza','Simples na nota','PIS/COFINS e IBS/CBS','PIS débito próprio','COFINS débito próprio','IBS/CBS','Cód. tributação','Item LC 116','NBS','Check NBS','Detalhe check','Fonte consulta']];
+ for(const r of sorted())if(r.f){const n=natureza(r.api,r.f),c=check(r.f,r.api);L.push([r.arq,r.f.num||'',r.f.emi||'',catOuV(r.f),resumo(r.f.desc),(()=>{const it=itemOf(r.f.trib||'');return DB.lc[it]?it+' - '+frase(DB.lc[it]):''})(),r.f.desc||'',(lojaDe(r.f.tom)||{t:'Não identificado'}).t,fmtCNPJ(r.f.tom||''),!r.f.doc||r.f.doc==='NFS-e'?'NFS-e '+(r.f.tipo||''):DOCS[r.f.doc][0],r.f.valor||'',r.api?.nome||r.f.nome||'',fmtCNPJ(r.f.cnpj),n.t,n.d,r.f.snNota||'',...(()=>{const x=tribAval(r.api,r.f);return x?[x.t,x.pis,x.cofins,x.ibscbs]:['','','','']})(),r.f.trib||'',r.f.item||'',fmtNBS(r.f.nbs)||'',c.t,c.d,r.api?.fonte||''])}return L}
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 const semDados=()=>{if(tabela().length<2){$('#msg').textContent='Nenhum resultado para exportar.';return true}};
@@ -360,12 +464,12 @@ $('#csv').onclick=()=>{if(semDados())return;const q=x=>'"'+String(x).replace(/"/
  baixar(new Blob(['﻿'+tabela().map(l=>l.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'conferencia-nfse-'+hoje()+'.csv');$('#msg').textContent='CSV exportado.'};
 let xl=null;const loadXL=()=>xl||(xl=new Promise((ok,ko)=>{if(window.XLSX)return ok();ko(new Error('gerador de Excel indisponível'));return;const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=()=>{xl=null;ko(new Error('sem internet'))};document.head.appendChild(s)}));
 $('#xlsx').onclick=async()=>{if(semDados())return;$('#msg').textContent='Gerando Excel…';
- try{await loadXL();const L=tabela();const ws=XLSX.utils.aoa_to_sheet(L);ws['!cols']=[28,16,20,20,12,34,20,22,30,16,24,18,18,30,14,10,14,22,70,12].map(w=>({wch:w}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:L.length-1,c:L[0].length-1}})};
+ try{await loadXL();const L=tabela();const ws=XLSX.utils.aoa_to_sheet(L);ws['!cols']=[28,10,14,30,34,40,50,16,20,20,12,34,20,22,30,16,24,18,18,30,14,10,14,22,70,12].map(w=>({wch:w}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:L.length-1,c:L[0].length-1}})};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Conferência');XLSX.writeFile(wb,'conferencia-nfse-'+hoje()+'.xlsx');$('#msg').textContent='Excel exportado.'}
  catch(e){$('#msg').textContent='Não foi possível gerar o Excel ('+e.message+'). Use Exportar CSV.'}};
 // ordenação
 let srt={c:-1,dir:1};
-const chave=(r,c)=>{if(!r.f)return [r.arq][0];const n=natureza(r.api,r.f),k=check(r.f,r.api);const x=tribAval(r.api,r.f);return [r.arq,r.api?.nome||r.f.nome||r.f.cnpj,n.t,x?x.t:'',r.f.trib||'',r.f.nbs||'',k.t][c]};
+const chave=(r,c)=>{if(!r.f)return c===0?r.arq:'';const n=natureza(r.api,r.f),k=check(r.f,r.api);const x=tribAval(r.api,r.f);return [r.arq,r.f.num||'',dataISO(r.f.emi),catOuV(r.f)||DB.lc[itemOf(r.f.trib||'')]||'',r.api?.nome||r.f.nome||r.f.cnpj,n.t,x?x.t:'',r.f.trib||'',r.f.nbs||'',k.t][c]};
 const col=new Intl.Collator('pt-BR',{numeric:true,sensitivity:'base'});
 function sorted(){if(srt.c<0)return rows;return [...rows].sort((a,b)=>{const x=chave(a,srt.c),y=chave(b,srt.c);if(!x&&y)return 1;if(x&&!y)return -1;return col.compare(x||'',y||'')*srt.dir})}
 document.querySelector('#tab thead').addEventListener('click',e=>{const b=e.target.closest('.sort');if(!b)return;const c=+b.dataset.c;
@@ -375,7 +479,7 @@ document.querySelector('#tab thead').addEventListener('click',e=>{const b=e.targ
 const TAB=$('#tab'),COLS=[...TAB.querySelectorAll('col')];
 const salvaW=()=>{try{localStorage.setItem('nfse:larguras',JSON.stringify(COLS.map(c=>c.style.width)))}catch(e){}};
 function fixa(){if(TAB.classList.contains('fix'))return;const ths=[...TAB.querySelectorAll('thead th')];const ws=ths.map(th=>th.getBoundingClientRect().width);COLS.forEach((c,i)=>c.style.width=ws[i]+'px');TAB.style.width=ws.reduce((a,b)=>a+b,0)+'px';TAB.classList.add('fix')}
-try{const w=JSON.parse(localStorage.getItem('nfse:larguras'));if(w&&w.length===7&&w.every(Boolean)){w.forEach((x,i)=>COLS[i].style.width=x);TAB.style.width=w.reduce((a,b)=>a+parseFloat(b),0)+'px';TAB.classList.add('fix')}}catch(e){}
+try{const w=JSON.parse(localStorage.getItem('nfse:larguras'));if(w&&w.length===10&&w.every(Boolean)){w.forEach((x,i)=>COLS[i].style.width=x);TAB.style.width=w.reduce((a,b)=>a+parseFloat(b),0)+'px';TAB.classList.add('fix')}}catch(e){}
 TAB.addEventListener('pointerdown',e=>{const h=e.target.closest('.rz');if(!h)return;e.preventDefault();fixa();const i=+h.dataset.c,x0=e.clientX,w0=parseFloat(COLS[i].style.width),t0=parseFloat(TAB.style.width);h.classList.add('on');
  const mv=ev=>{const w=Math.max(70,w0+ev.clientX-x0);COLS[i].style.width=w+'px';TAB.style.width=(t0+w-w0)+'px'};
  const up=()=>{h.classList.remove('on');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);salvaW()};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
@@ -384,7 +488,7 @@ if(typeof Tesseract==='undefined'||location.protocol==='blob:'||/sharepoint|oned
 {const bt=$('#tema'),R=document.documentElement;const cur=()=>R.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
  const lbl=()=>{bt.textContent=cur()==='dark'?'☀ Tema claro':'☾ Tema escuro'};lbl();
  bt.onclick=()=>{const n=cur()==='dark'?'light':'dark';R.dataset.theme=n;try{localStorage.setItem('nfse:tema',n)}catch(e){}lbl()};}
-window.__nfse={prepara,acharTomador,lojaDe,tributos,tribAval,agrupa,parseText,parseXML,check,itemOf,validCNPJ,validCPF,guessItem};
+window.__nfse={resumo,categoria,prepara,acharTomador,lojaDe,tributos,tribAval,agrupa,parseText,parseXML,check,itemOf,validCNPJ,validCPF,guessItem};
 }
 </script>
 </body>
